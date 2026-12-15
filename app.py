@@ -74,6 +74,7 @@ st.markdown("""
 <h1>🧪 Plastic Pyrolysis Oil-Yield Predictor</h1>
 <p>Machine-learning tool that predicts the liquid oil yield of thermal and catalytic pyrolysis
 of waste plastics from feed composition and operating conditions.</p>
+<p style='margin-top:.6rem;font-size:.95rem;'><b>Group:</b> Dil Sher Ahmad (2023-CH-228) &nbsp;·&nbsp; Seerat Zafar (2023-CH-252)</p>
 </div>""", unsafe_allow_html=True)
 c = st.columns(4)
 c[0].metric("Experiments in database", f"{len(df)}", f"from {df['paper_id'].nunique()} published studies",
@@ -525,6 +526,6 @@ confirming with experiments. It is not a substitute for detailed kinetic reactor
     st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
-st.caption("ML course project – Stage 3 | Data: 315 published pyrolysis "
+st.caption("ML course project – Stage 3 | Group: Dil Sher Ahmad (2023-CH-228), Seerat Zafar (2023-CH-252) | Data: 315 published pyrolysis "
            "experiments (1996–2020) | Backend: scikit-learn Gradient Boosting · Frontend: Streamlit | "
            "Code: github.com/dilsher231/plastic-pyrolysis-oil-yield-ml")
