@@ -1,9 +1,27 @@
 # Data-Driven Prediction of Liquid Oil Yield from Pyrolysis of Waste Plastics
 
-**Machine Learning course project — Stage 1 (Problem Definition) and Stage 2 (ML Pipeline)**
+**Machine Learning course project — Stages 1, 2 and 3**
 Group: Muhammad Saad Cheema · _Member 2_
 
-📄 **Full report:** [ML_Project_Stage1_Stage2_Report.pdf](ML_Project_Stage1_Stage2_Report.pdf)
+🌐 **Live app (Stage 3):** https://plastic-pyrolysis-oil-yield.streamlit.app
+
+## Stage 3 – Hosted web application
+
+A Streamlit app with a scikit-learn backend, hosted on Streamlit Community Cloud. One main dashboard contains:
+
+1. **Introduction and features:** the pyrolysis problem, a system-boundary diagram (feed, N₂ and catalyst in; oil, gas and char out) and the tool's capabilities.
+2. **Process inputs with units:** feed composition (wt %), temperature (°C), heating rate (°C/min), particle size (mm), feed mass (g), catalyst and reactor type.
+3. **Live prediction:** oil yield (wt %) from the tuned Gradient Boosting model, with an uncertainty range, kg of oil per tonne, a baseline-model comparison and applicability-domain warnings.
+4. **Engineering analysis:** temperature sensitivity, polymer effect, operating-parameter sweeps, parity and residual plots, feature importance and limitations, each with a chemical-engineering interpretation.
+
+| File | Role |
+|---|---|
+| `app.py` | Frontend (Streamlit dashboard) |
+| `backend.py` | Backend: data loading, model training (Stage 2 hyper-parameters), prediction and sensitivity analysis |
+| `data/pyrolysis_clean.csv` | Cleaned dataset from Stage 2 (263 experiments) |
+| `requirements.txt` | Python dependencies |
+
+Run locally: `pip install -r requirements.txt` then `streamlit run app.py`
 
 ## Problem
 
@@ -15,7 +33,7 @@ The project predicts the **liquid oil yield (wt % of feed)** from thermal and ca
   - catalyst (yes/no) and reactor type
 - **Data:** 315 experiments compiled from 36 published studies. After cleaning, 263 experiments from 33 studies remain.
 
-## Pipeline (`stage2_ml_pipeline.py`)
+## Stage 2 – ML pipeline
 
 1. **Cleaning:** text entries are converted to numbers (ranges, "?", "±", "<0.1"), and reactor names are grouped into 6 classes.
 2. **Missing values:** columns with more than 50 % missing are dropped; the rest are filled with the median plus a missing-indicator flag.
@@ -40,24 +58,4 @@ The model also reproduces known pyrolysis behaviour:
 - PS gives the most oil (≈94 %) and PET the least.
 - Oil yield falls above ≈700 °C because of secondary cracking into gas.
 
-![Parity plot](results/fig5_parity_baseline_vs_tuned.png)
-![Temperature sensitivity](results/fig8_temperature_sensitivity.png)
-
-## How to run
-
-```bash
-pip install pandas numpy scikit-learn scipy matplotlib joblib
-python stage2_ml_pipeline.py
-```
-
-The script runs in about 1 minute. It prints every step and metric, then saves the figures and the trained model (`final_model.joblib`) to `results/`.
-
-## Repository contents
-
-| File | Description |
-|---|---|
-| `ML_Project_Stage1_Stage2_Report.pdf` | Full Stage 1 + Stage 2 report |
-| `stage2_ml_pipeline.py` | Complete ML pipeline |
-| `Raw_Literature_Dataset.csv` | Raw dataset |
-| `results/fig1–fig8 *.png` | Figures (missing data, mass balance, model comparison, parity, residuals, feature importance, sensitivity) |
-| `results/final_model.joblib` | Trained model for the Stage 3 web app |
+The parity plot, residuals, feature importance and temperature-sensitivity graphs are shown live in the app.
