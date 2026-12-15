@@ -525,6 +525,6 @@ confirming with experiments. It is not a substitute for detailed kinetic reactor
     st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
-st.caption("ML course project – Stage 3 | Muhammad Saad Cheema | Data: 315 published pyrolysis "
+st.caption("ML course project – Stage 3 | Data: 315 published pyrolysis "
            "experiments (1996–2020) | Backend: scikit-learn Gradient Boosting · Frontend: Streamlit | "
            "Code: github.com/dilsher231/plastic-pyrolysis-oil-yield-ml")
