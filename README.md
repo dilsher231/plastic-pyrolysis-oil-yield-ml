@@ -1,7 +1,6 @@
 # Data-Driven Prediction of Liquid Oil Yield from Pyrolysis of Waste Plastics
 
 **Machine Learning course project — Stages 1, 2 and 3**
-Group: Muhammad Saad Cheema · _Member 2_
 
 🌐 **Live app (Stage 3):** https://plastic-pyrolysis-oil-yield.streamlit.app
 
