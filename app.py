@@ -527,4 +527,4 @@ confirming with experiments. It is not a substitute for detailed kinetic reactor
 st.divider()
 st.caption("ML course project – Stage 3 | Muhammad Saad Cheema | Data: 315 published pyrolysis "
            "experiments (1996–2020) | Backend: scikit-learn Gradient Boosting · Frontend: Streamlit | "
-           "Code: github.com/MSCheema079/plastic-pyrolysis-oil-yield-ml")
+           "Code: github.com/dilsher231/plastic-pyrolysis-oil-yield-ml")
